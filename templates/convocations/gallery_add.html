@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Convocation Photo | MJV Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0">
+        <span class="text-muted fw-light">Administration / <a href="{% url 'convocations:list' %}">Convocations</a> / <a href="{% url 'convocations:gallery' convocation.id %}">Photo Gallery</a> /</span> Upload Photo
+    </h4>
+    <a href="{% url 'convocations:gallery' convocation.id %}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to Gallery</a>
+</div>
+
+<div class="row">
+    <div class="col-xxl">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Upload Photo Form</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="images">Select Photos *</label>
+                        <div class="col-sm-10">
+                            <input type="file" class="form-control" id="images" name="images" accept="image/*" multiple required />
+                            <small class="text-muted">JPG, PNG, WebP image files (You can select multiple images).</small>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="caption">Caption</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="caption" name="caption" placeholder="Award ceremony group photo" />
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Upload Photo</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

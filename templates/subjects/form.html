@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | MJV Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0"><span class="text-muted fw-light">Administration / Courses / {{ course.get_name_display }} / Subjects /</span> {{ title }}</h4>
+    <a href="{% url 'courses:edit' course.id %}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to Course</a>
+</div>
+
+<div class="row">
+    <div class="col-xxl">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Subject Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="name">Subject Name *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="name" name="name" value="{{ subject.name|default:'' }}" required placeholder="e.g. Basic Astronomy, Panchangam" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="max_marks">Maximum Marks *</label>
+                        <div class="col-sm-10">
+                            <input type="number" class="form-control" id="max_marks" name="max_marks" value="{{ subject.max_marks|default:100 }}" required placeholder="100" min="1" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="passing_marks">Passing Marks *</label>
+                        <div class="col-sm-10">
+                            <input type="number" class="form-control" id="passing_marks" name="passing_marks" value="{{ subject.passing_marks|default:50 }}" required placeholder="50" min="1" />
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Save Subject</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

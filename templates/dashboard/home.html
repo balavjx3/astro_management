@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Muruga Jothida Vidyalaya Trust{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12 mb-4 order-0">
+        <div class="card bg-primary text-white">
+            <div class="d-flex align-items-end row">
+                <div class="col-sm-7">
+                    <div class="card-body">
+                        <h5 class="card-title text-white">Welcome, {{ user.get_full_name|default:user.username }}! 🎉</h5>
+                        <p class="mb-4">
+                            You are logged in as <span class="fw-bold">{{ role }}</span>. Manage the astrology academy system seamlessly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% if user.is_super_admin %}
+    <div class="col-lg-4 col-md-12 col-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title d-flex align-items-start justify-content-between">
+                    <div class="avatar flex-shrink-0">
+                        <span class="avatar-initial rounded bg-label-primary text-primary fs-3"><i class="fa-solid fa-users"></i></span>
+                    </div>
+                </div>
+                <span class="fw-semibold d-block mb-1">Total Students</span>
+                <h3 class="card-title mb-2">{{ total_students }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 col-md-12 col-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title d-flex align-items-start justify-content-between">
+                    <div class="avatar flex-shrink-0">
+                        <span class="avatar-initial rounded bg-label-success text-success fs-3"><i class="fa-solid fa-building"></i></span>
+                    </div>
+                </div>
+                <span class="fw-semibold d-block mb-1">Total Centers</span>
+                <h3 class="card-title mb-2">{{ total_centers }}</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 col-md-12 col-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title d-flex align-items-start justify-content-between">
+                    <div class="avatar flex-shrink-0">
+                        <span class="avatar-initial rounded bg-label-info text-info fs-3"><i class="fa-solid fa-book"></i></span>
+                    </div>
+                </div>
+                <span class="fw-semibold d-block mb-1">Total Courses</span>
+                <h3 class="card-title mb-2">{{ total_courses }}</h3>
+            </div>
+        </div>
+    </div>
+    {% elif user.is_registrar %}
+    <div class="col-lg-6 col-md-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title d-flex align-items-start justify-content-between">
+                    <div class="avatar flex-shrink-0">
+                        <span class="avatar-initial rounded bg-label-primary"><i class="fa-solid fa-users"></i></span>
+                    </div>
+                </div>
+                <span class="fw-semibold d-block mb-1">My Center's Students</span>
+                <h3 class="card-title mb-2">{{ total_students }}</h3>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">My Current Course</h5>
+                <p>{{ course|default:"You are not enrolled in any course yet." }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Charts Section -->
+{% if user.is_super_admin or user.is_registrar %}
+<div class="row">
+    {% if user.is_super_admin %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="card-title m-0">Students by Center</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="centersChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="col-md-{% if user.is_super_admin %}6{% else %}12{% endif %} mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="card-title m-0">Students by Course</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="coursesChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        {% if user.is_super_admin %}
+        // Centers Chart
+        const ctxCenters = document.getElementById('centersChart').getContext('2d');
+        new Chart(ctxCenters, {
+            type: 'bar',
+            data: {
+                labels: {{ centers_labels|safe }},
+                datasets: [{
+                    label: 'Number of Students',
+                    data: {{ centers_values|safe }},
+                    backgroundColor: 'rgba(105, 108, 255, 0.85)',
+                    borderColor: '#696cff',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+        {% endif %}
+
+        {% if user.is_super_admin or user.is_registrar %}
+        // Courses Chart
+        const ctxCourses = document.getElementById('coursesChart').getContext('2d');
+        new Chart(ctxCourses, {
+            type: 'doughnut',
+            data: {
+                labels: {{ courses_labels|safe }},
+                datasets: [{
+                    data: {{ courses_values|safe }},
+                    backgroundColor: [
+                        '#696cff',
+                        '#71dd37',
+                        '#03c3ec',
+                        '#ffab00',
+                        '#ff3e1d'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+        {% endif %}
+    });
+</script>
+{% endblock %}

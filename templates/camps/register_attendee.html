@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Walk-in Attendee | MJV Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0">
+        <span class="text-muted fw-light">Camps & Events / <a href="{% url 'camps:list' %}">Astrology Camps</a> / <a href="{% url 'camps:registrations' camp.id %}">{{ camp.name }}</a> /</span> Register Attendee
+    </h4>
+    <a href="{% url 'camps:registrations' camp.id %}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to Registrations</a>
+</div>
+
+<div class="row">
+    <div class="col-xxl">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Walk-in Attendee Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="name">Full Name *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="Attendee Name" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="email">Email</label>
+                        <div class="col-sm-10">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="attendee@example.com" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="phone">Phone Number *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="phone" name="phone" required placeholder="9876543210" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="grade">Grade / Course Level *</label>
+                        <div class="col-sm-10">
+                            <select id="grade" name="grade" class="form-select" required>
+                                <option value="">Select Level</option>
+                                {% for val, label in GRADE_CHOICES %}
+                                <option value="{{ val }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="is_attended">Mark as Attended</label>
+                        <div class="col-sm-10">
+                            <div class="form-check form-switch pt-2">
+                                <input class="form-check-input" type="checkbox" id="is_attended" name="is_attended" value="true" checked />
+                                <label class="form-check-label" for="is_attended">Attendee is present at the camp right now</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Register Attendee</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

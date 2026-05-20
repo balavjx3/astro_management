@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | MJV Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0"><span class="text-muted fw-light">Administration / Registrars /</span> {{ title }}</h4>
+    <a href="{% url 'centers:registrar_list' %}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="row">
+    <div class="col-xxl">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Registrar Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    {% if not profile %}
+                    <h6 class="fw-bold text-primary mb-3">User Account Credentials</h6>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="username">Username *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="username" name="username" required placeholder="cjb_registrar" />
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="password">Password {% if not profile %}*{% endif %}</label>
+                        <div class="col-sm-10">
+                            <input type="password" class="form-control" id="password" name="password" {% if not profile %}required{% endif %} placeholder="{% if profile %}Leave blank to keep current{% else %}Password{% endif %}" />
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="fw-bold text-primary mb-3">Profile Information</h6>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="teacher_name">Teacher Name *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="teacher_name" name="teacher_name" value="{{ profile.teacher_name|default:'' }}" required placeholder="Kalyanasundaram S" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="center">Assigned Center *</label>
+                        <div class="col-sm-10">
+                            <select id="center" name="center" class="form-select" required>
+                                <option value="">Select Center</option>
+                                {% for center in centers %}
+                                <option value="{{ center.id }}" {% if profile.center.id == center.id %}selected{% endif %}>{{ center.name }} ({{ center.code }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="place">Place *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="place" name="place" value="{{ profile.place|default:'' }}" required placeholder="Coimbatore" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="contact_number">Contact Number *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="contact_number" name="contact_number" value="{{ profile.contact_number|default:'' }}" required placeholder="9876543210" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="email">Email</label>
+                        <div class="col-sm-10">
+                            <input type="email" class="form-control" id="email" name="email" value="{{ profile.email|default:'' }}" placeholder="teacher@mjvtrust.org" />
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h6 class="fw-bold text-primary mb-3">Academic & Professional Details</h6>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="degree">Degree</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="degree" name="degree" value="{{ profile.degree|default:'' }}" placeholder="M.A Astrology" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="experience">Experience</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="experience" name="experience" value="{{ profile.experience|default:'' }}" placeholder="10 Years" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="current_workplace">Current Workplace</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="current_workplace" name="current_workplace" value="{{ profile.current_workplace|default:'' }}" placeholder="Self Employed" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="position">Position</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="position" name="position" value="{{ profile.position|default:'' }}" placeholder="Astrologer & Teacher" />
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Save Registrar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

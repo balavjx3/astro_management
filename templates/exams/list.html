@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Exams | Muruga Jothida Vidyalaya Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0"><span class="text-muted fw-light">Exams /</span> Mark Entry</h4>
+</div>
+
+<div class="card">
+    <h5 class="card-header">Select Student for Mark Entry</h5>
+    <div class="table-responsive">
+        <table class="table table-hover datatable-init">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Reg No</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                    <th>Center</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody class="table-border-bottom-0">
+                {% for student in students %}
+                <tr>
+                    <td></td>
+                    <td><strong>{{ student.registration_number }}</strong></td>
+                    <td>{{ student.name }}</td>
+                    <td><span class="badge bg-label-info me-1">{{ student.current_course|default:"-" }}</span></td>
+                    <td>{{ student.center.name|default:"-" }}</td>
+                    <td>
+                        {% if student.exam_results.exists %}
+                            {% with result=student.exam_results.first %}
+                                {% if result.is_passed %}
+                                <span class="badge bg-label-success">Passed ({{ result.grade }})</span>
+                                {% else %}
+                                <span class="badge bg-label-danger">Failed ({{ result.grade }})</span>
+                                {% endif %}
+                            {% endwith %}
+                        {% else %}
+                            <span class="badge bg-label-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'exams:enter_marks' student.id %}" class="btn btn-sm btn-primary">Enter Marks</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">No students found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | MJV Trust{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold py-3 mb-0"><span class="text-muted fw-light">Administration / Camps /</span> {{ title }}</h4>
+    <a href="{% url 'camps:list' %}" class="btn btn-outline-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to List</a>
+</div>
+
+<div class="row">
+    <div class="col-xxl">
+        <div class="card mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h5 class="mb-0">Camp Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="name">Camp Name *</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="name" name="name" value="{{ camp.name|default:'' }}" required placeholder="Practical Horoscope Prediction Camp" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="center">Center / Location *</label>
+                        <div class="col-sm-10">
+                            <select id="center" name="center" class="form-select" required>
+                                <option value="">Select Center</option>
+                                {% for center in centers %}
+                                <option value="{{ center.id }}" {% if camp.center.id == center.id %}selected{% endif %}>{{ center.name }} ({{ center.code }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="date">Date *</label>
+                        <div class="col-sm-10">
+                            <input type="date" class="form-control" id="date" name="date" value="{{ camp.date|stringformat:'Y-m-d'|default:'' }}" required />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="col-sm-2 col-form-label" for="description">Description</label>
+                        <div class="col-sm-10">
+                            <textarea id="description" name="description" class="form-control" placeholder="Camp agenda, guidelines, or details...">{{ camp.description|default:'' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-end">
+                        <div class="col-sm-10">
+                            <button type="submit" class="btn btn-primary">Save Camp</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

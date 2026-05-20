@@ -1,0 +1,364 @@
+/* 
+   Sneat-inspired CSS Overrides for Django Admin 
+   Theme Palette: Official Sneat Purple (#696cff)
+*/
+
+:root {
+    /* Color Palette */
+    --primary: #696cff !important;
+    --primary-fg: #ffffff !important;
+    --secondary: #8592a3 !important;
+    --accent: #696cff !important;
+    
+    /* Background & Body Colors */
+    --body-bg: #f5f5f9 !important;
+    --body-fg: #566a7f !important;
+    --body-quiet-color: #a1acb8 !important;
+    --body-loud-color: #32475c !important;
+    
+    /* Header (Nav Bar) */
+    --header-bg: #ffffff !important;
+    --header-color: #566a7f !important;
+    --header-link-color: #566a7f !important;
+    --header-branding-color: #696cff !important;
+    
+    /* Breadcrumbs */
+    --breadcrumbs-bg: #f5f5f9 !important;
+    --breadcrumbs-fg: #8592a3 !important;
+    --breadcrumbs-link-fg: #696cff !important;
+    
+    /* Links */
+    --link-fg: #696cff !important;
+    --link-hover-color: #5f61e6 !important;
+    
+    /* Borders & Lines */
+    --border-color: #d9dee3 !important;
+    --hairline-color: #e3e7eb !important;
+    --darkened-bg: #fcfcfd !important;
+    
+    /* Buttons */
+    --button-fg: #ffffff !important;
+    --button-bg: #696cff !important;
+    --button-hover-bg: #5f61e6 !important;
+    --default-button-bg: #8592a3 !important;
+    --default-button-fg: #ffffff !important;
+    --default-button-hover-bg: #788393 !important;
+    
+    /* Fonts */
+    --font-family-primary: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Global Reset & Body Adjustments */
+body {
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    font-family: var(--font-family-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header Styling */
+#header {
+    background: var(--header-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+#branding h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+#branding h1 a {
+    color: var(--header-branding-color) !important;
+}
+
+#user-tools {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--header-color);
+}
+
+#user-tools a {
+    color: var(--header-link-color) !important;
+    margin: 0 6px;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+}
+
+#user-tools a:hover {
+    opacity: 1;
+    color: var(--primary) !important;
+    text-decoration: none !important;
+}
+
+/* Breadcrumbs Styling */
+.breadcrumbs {
+    background: var(--breadcrumbs-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--breadcrumbs-fg) !important;
+}
+
+.breadcrumbs a {
+    color: var(--breadcrumbs-link-fg) !important;
+    font-weight: 600;
+}
+
+.breadcrumbs a:hover {
+    color: var(--link-hover-color) !important;
+    text-decoration: none;
+}
+
+/* Sidebar Navigation */
+#nav-sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid var(--border-color) !important;
+    padding-top: 15px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.02);
+}
+
+#nav-sidebar tr {
+    background: transparent !important;
+}
+
+#nav-sidebar th, #nav-sidebar td {
+    padding: 6px 12px !important;
+    border: none !important;
+}
+
+#nav-sidebar .app-label {
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #a1acb8 !important;
+    padding-top: 12px !important;
+    padding-bottom: 4px !important;
+}
+
+#nav-sidebar a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #566a7f !important;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: all 0.2s ease-in-out;
+}
+
+#nav-sidebar a:hover {
+    background-color: rgba(105, 108, 255, 0.08);
+    color: #696cff !important;
+    padding-left: 16px;
+    text-decoration: none;
+}
+
+#nav-sidebar .current-model a {
+    background: linear-gradient(72.47deg, #696cff 22.16%, rgba(105, 108, 255, 0.7) 76.47%) !important;
+    color: #ffffff !important;
+    box-shadow: 0px 2px 6px rgba(105, 108, 255, 0.3);
+}
+
+/* Cards & Modules Styling */
+.module {
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 6px 0 rgba(67, 89, 113, 0.12) !important;
+    border: 1px solid var(--border-color) !important;
+    margin-bottom: 24px !important;
+    overflow: hidden;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: #fcfcfd !important;
+    color: #32475c !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    padding: 14px 20px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.module p, .module ul {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: #fcfcfd !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    color: #566a7f !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 12px 16px !important;
+}
+
+td, th {
+    padding: 12px 16px !important;
+    font-size: 0.85rem !important;
+    vertical-align: middle !important;
+}
+
+tr:nth-child(even), tr.alt {
+    background-color: #fdfdfe !important;
+}
+
+tr:hover {
+    background-color: rgba(67, 89, 113, 0.02) !important;
+}
+
+/* Form Controls & Inputs */
+input[type=text], input[type=password], input[type=email], input[type=url], 
+input[type=number], input[type=tel], textarea, select {
+    border: 1px solid #d9dee3 !important;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+    background-color: #ffffff !important;
+    color: #566a7f !important;
+    font-family: inherit;
+    font-size: 0.875rem !important;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, 
+input[type=url]:focus, input[type=number]:focus, input[type=tel]:focus, 
+textarea:focus, select:focus {
+    border-color: #696cff !important;
+    box-shadow: 0 0 0 0.2rem rgba(105, 108, 255, 0.15) !important;
+    outline: 0;
+}
+
+select {
+    height: auto !important;
+}
+
+/* Buttons */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--button-bg) !important;
+    color: var(--button-fg) !important;
+    padding: 8px 20px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 0.825rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border: none !important;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: 0 2px 4px rgba(105, 108, 255, 0.1);
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, a.button:hover {
+    background: var(--button-hover-bg) !important;
+    box-shadow: 0 4px 8px rgba(105, 108, 255, 0.2) !important;
+    text-decoration: none;
+}
+
+.button.default, input[type=submit].default, .submit-row input.default {
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 4px rgba(105, 108, 255, 0.2);
+}
+
+.button.default:hover, input[type=submit].default:hover, .submit-row input.default:hover {
+    background: #5f61e6 !important;
+    box-shadow: 0 4px 8px rgba(105, 108, 255, 0.3) !important;
+}
+
+.submit-row {
+    background: #fcfcfd !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    padding: 16px 20px !important;
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Object Tools (Add buttons, History, etc) */
+.object-tools {
+    margin-top: -42px !important;
+}
+
+.object-tools a {
+    background-color: var(--button-bg) !important;
+    color: var(--button-fg) !important;
+    border-radius: 6px !important;
+    padding: 6px 14px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.object-tools a:hover {
+    background-color: var(--button-hover-bg) !important;
+}
+
+/* Filters column */
+#changelist-filter {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 6px 0 rgba(67, 89, 113, 0.12) !important;
+}
+
+#changelist-filter h2 {
+    background: #fcfcfd !important;
+    color: #32475c !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+}
+
+#changelist-filter ul {
+    padding-left: 15px !important;
+}
+
+#changelist-filter a {
+    color: #566a7f !important;
+}
+
+#changelist-filter a:hover, #changelist-filter .selected a {
+    color: #696cff !important;
+    font-weight: 600;
+}
+
+/* Message lists */
+ul.messagelist li {
+    border-radius: 6px;
+    border-left: 4px solid #71dd37;
+    background-color: #e8fadf !important;
+    color: #71dd37 !important;
+    font-weight: 500;
+    padding: 12px 20px 12px 50px !important;
+    background-position: 18px 12px !important;
+}
+
+ul.messagelist li.warning {
+    border-left-color: #ffab00;
+    background-color: #fff3e0 !important;
+    color: #ffab00 !important;
+}
+
+ul.messagelist li.error {
+    border-left-color: #ff3e1d;
+    background-color: #ffe5e5 !important;
+    color: #ff3e1d !important;
+}

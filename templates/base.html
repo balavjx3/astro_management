@@ -1,0 +1,539 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-menu-fixed" dir="ltr" data-theme="theme-default"
+    data-assets-path="{% static 'assets/' %}" data-template="vertical-menu-template-free">
+
+<head>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark-mode');
+            document.addEventListener("DOMContentLoaded", function () {
+                document.body.classList.add('dark-mode');
+            });
+        }
+        if (localStorage.getItem('menuCollapsed') === 'true' && window.innerWidth >= 1200) {
+            document.documentElement.classList.add('layout-menu-collapsed');
+        }
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>{% block title %}Muruga Jothida Vidyalaya Trust{% endblock %}</title>
+
+    <meta name="description" content="" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/img/favicon/favicon.ico' %}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="{% static 'assets/vendor/fonts/iconify-icons.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{% static 'assets/vendor/css/core.css' %}" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="{% static 'assets/css/demo.css' %}" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="{% static 'assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css' %}" />
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" />
+
+    <!-- Page CSS -->
+    {% block extra_css %}{% endblock %}
+
+    <!-- Helpers -->
+    <script src="{% static 'assets/vendor/js/helpers.js' %}"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="{% static 'assets/js/config.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'assets/css/admin-modern.css' %}?v={% now 'U' %}" />
+</head>
+
+<body>
+    <!-- Toast Container for Auto-Closing Django Messages -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="toast align-items-center {% if message.tags == 'error' or message.tags == 'danger' %}bg-danger{% elif message.tags == 'success' %}bg-success{% elif message.tags == 'warning' %}bg-warning{% elif message.tags == 'info' %}bg-info{% else %}bg-primary{% endif %} shadow"
+            role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center py-2 px-3">
+                    {% if message.tags == 'success' %}
+                    <i class="fa-solid fa-circle-check me-2 fs-5 text-success"></i>
+                    {% elif message.tags == 'danger' or message.tags == 'error' %}
+                    <i class="fa-solid fa-circle-xmark me-2 fs-5 text-danger"></i>
+                    {% elif message.tags == 'warning' %}
+                    <i class="fa-solid fa-circle-exclamation me-2 fs-5 text-warning"></i>
+                    {% else %}
+                    <i class="fa-solid fa-circle-info me-2 fs-5 text-info"></i>
+                    {% endif %}
+                    <div class="fw-semibold fs-7">{{ message }}</div>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Layout wrapper -->
+    <div class="layout-wrapper layout-content-navbar">
+        <div class="layout-container">
+            <!-- Menu -->
+            <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+                <div class="app-brand demo">
+                    <a href="{% url 'dashboard:home' %}" class="app-brand-link">
+                        <span class="app-brand-logo demo text-secondary fs-3"><i class="fa-solid fa-om"></i></span>
+                        <span class="app-brand-text demo menu-text fw-bolder ms-2 text-primary"
+                            style="text-transform: none;">MJV Trust</span>
+                    </a>
+
+                    <a href="javascript:void(0);"
+                        class="layout-menu-toggle menu-link text-large ms-auto d-block">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </div>
+
+                <div class="menu-inner-shadow"></div>
+
+                <ul class="menu-inner py-1">
+                    <!-- Dashboard -->
+                    <li class="menu-item {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
+                        <a href="{% url 'dashboard:home' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-house"></i>
+                            <div data-i18n="Analytics">Dashboard</div>
+                        </a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                    {% if user.is_super_admin %}
+                    <li class="menu-header small text-uppercase">
+                        <span class="menu-header-text">Administration</span>
+                    </li>
+                    <li
+                        class="menu-item {% if request.resolver_match.app_name == 'centers' and not request.resolver_match.url_name|slice:':9' == 'registrar' %}active{% endif %}">
+                        <a href="{% url 'centers:list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-school"></i>
+                            <div data-i18n="Centers">Centers</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {% if request.resolver_match.app_name == 'courses' %}active{% endif %}">
+                        <a href="{% url 'courses:list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-book-open"></i>
+                            <div data-i18n="Courses">Courses</div>
+                        </a>
+                    </li>
+                    <li
+                        class="menu-item {% if request.resolver_match.url_name|slice:':9' == 'registrar' %}active{% endif %}">
+                        <a href="{% url 'centers:registrar_list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-chalkboard-user"></i>
+                            <div data-i18n="Registrars">Registrars (Vidyathipathis)</div>
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    {% if user.is_super_admin or user.is_registrar %}
+                    <li class="menu-header small text-uppercase">
+                        <span class="menu-header-text">Management</span>
+                    </li>
+                    <li class="menu-item {% if request.resolver_match.app_name == 'students' %}active open{% endif %}">
+                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                            <i class="menu-icon tf-icons fa-solid fa-users"></i>
+                            <div data-i18n="Students">Students</div>
+                        </a>
+                        <ul class="menu-sub">
+                            <li
+                                class="menu-item {% if request.resolver_match.url_name == 'list' and request.resolver_match.app_name == 'students' %}active{% endif %}">
+                                <a href="{% url 'students:list' %}" class="menu-link">
+                                    <div data-i18n="All Students">All Students</div>
+                                </a>
+                            </li>
+                            <li class="menu-item {% if request.resolver_match.url_name == 'add' %}active{% endif %}">
+                                <a href="{% url 'students:add' %}" class="menu-link">
+                                    <div data-i18n="Add Student">Add Student</div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item {% if request.resolver_match.app_name == 'exams' %}active{% endif %}">
+                        <a href="{% url 'exams:list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-graduation-cap"></i>
+                            <div data-i18n="Exams & Marks">Exams & Marks</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {% if request.resolver_match.app_name == 'camps' %}active{% endif %}">
+                        <a href="{% url 'camps:list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-campground"></i>
+                            <div data-i18n="Camps">Camps</div>
+                        </a>
+                    </li>
+                    <li class="menu-item {% if request.resolver_match.app_name == 'convocations' %}active{% endif %}">
+                        <a href="{% url 'convocations:list' %}" class="menu-link">
+                            <i class="menu-icon tf-icons fa-solid fa-award"></i>
+                            <div data-i18n="Convocations">Convocations</div>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% endif %}
+                </ul>
+            </aside>
+            <!-- / Menu -->
+
+            <!-- Layout container -->
+            <div class="layout-page">
+                <!-- Navbar -->
+                <nav class="layout-navbar container-xxl navbar navbar-expand-xl navbar-detached align-items-center bg-navbar-theme"
+                    id="layout-navbar">
+                    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0 d-xl-none">
+                        <a class="nav-item nav-link px-0 me-xl-4" href="javascript:void(0)">
+                            <i class="fa-solid fa-bars"></i>
+                        </a>
+                    </div>
+
+                    <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+                        <!-- Search -->
+                        <div class="navbar-nav align-items-center">
+                            <div class="nav-item d-flex align-items-center">
+                                <i class="fa-solid fa-magnifying-glass fs-4 lh-0"></i>
+                                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..."
+                                    aria-label="Search..." />
+                            </div>
+                        </div>
+                        <!-- /Search -->
+
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <!-- Theme Switcher -->
+                            <li class="nav-item me-3 dropdown">
+                                <a class="nav-link hide-arrow" href="javascript:void(0);" id="themeSwitcher"
+                                    title="Toggle Theme">
+                                    <i class="fa-solid fa-moon fs-4" id="themeIcon"></i>
+                                </a>
+                            </li>
+
+                            <!-- Notifications -->
+                            {% if user.is_authenticated %}
+                            <li class="nav-item dropdown-notifications dropdown me-3">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
+                                    data-bs-toggle="dropdown" data-bs-auto-close="outside" id="notificationsDropdown">
+                                    <i class="fa-regular fa-bell fs-4"></i>
+                                    <span class="badge bg-danger rounded-pill badge-notifications d-none"
+                                        id="notificationBadge"
+                                        style="position: absolute; top: -5px; right: -5px; padding: 0.25em 0.6em; font-size: 0.65rem;">0</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end py-0" aria-labelledby="notificationsDropdown"
+                                    style="width: 320px; max-height: 400px; overflow-y: auto;">
+                                    <li class="dropdown-menu-header border-bottom">
+                                        <div class="dropdown-header d-flex align-items-center py-3">
+                                            <h6 class="text-body mb-0 me-auto fw-bold">Notifications</h6>
+                                            <a href="javascript:void(0)"
+                                                class="dropdown-notifications-all text-primary fs-7"
+                                                title="Mark all as read" id="markAllReadBtn">
+                                                <i class="fa-solid fa-envelope-open"></i>
+                                            </a>
+                                        </div>
+                                    </li>
+                                    <li class="dropdown-notifications-list">
+                                        <ul class="list-group list-group-flush" id="notificationList">
+                                            <li class="list-group-item text-center text-muted py-3">No new notifications
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            {% endif %}
+
+                            <!-- User -->
+                            {% if user.is_authenticated %}
+                            <li class="nav-item navbar-dropdown dropdown-user dropdown">
+                                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
+                                    data-bs-toggle="dropdown">
+                                    <div class="avatar avatar-online">
+                                        <i class="fa-solid fa-circle-user fs-2 text-primary"></i>
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <div class="d-flex">
+                                                <div class="flex-shrink-0 me-3">
+                                                    <div class="avatar avatar-online">
+                                                        <i class="fa-solid fa-circle-user fs-2 text-primary"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <span class="fw-semibold d-block">{{ user.username }}</span>
+                                                    <small class="text-muted">{{ user.get_role_display }}</small>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <i class="fa-regular fa-user me-2"></i>
+                                            <span class="align-middle">My Profile</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="dropdown-divider"></div>
+                                    </li>
+                                    <li>
+                                        <form method="post" action="{% url 'accounts:logout' %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="dropdown-item">
+                                                <i class="fa-solid fa-power-off me-2"></i>
+                                                <span class="align-middle">Log Out</span>
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                            {% else %}
+                            <li class="nav-item">
+                                <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-sm">Login</a>
+                            </li>
+                            {% endif %}
+                            <!--/ User -->
+                        </ul>
+                    </div>
+                </nav>
+                <!-- / Navbar -->
+
+                <!-- Content wrapper -->
+                <div class="content-wrapper">
+                    <!-- Content -->
+                    <div class="container-xxl flex-grow-1 container-p-y">
+
+
+                        {% block content %}{% endblock %}
+                    </div>
+                    <!-- / Content -->
+
+                    <!-- Footer -->
+                    <footer class="content-footer footer bg-footer-theme">
+                        <div
+                            class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
+                            <div class="mb-2 mb-md-0">
+                                ©
+                                <script>document.write(new Date().getFullYear());</script>
+                                Muruga Jothida Vidyalaya Trust
+                            </div>
+                        </div>
+                    </footer>
+                    <!-- / Footer -->
+
+                    <div class="content-backdrop fade"></div>
+                </div>
+                <!-- Content wrapper -->
+            </div>
+            <!-- / Layout page -->
+        </div>
+
+        <!-- Overlay -->
+        <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+    <!-- / Layout wrapper -->
+
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="{% static 'assets/vendor/libs/jquery/jquery.js' %}"></script>
+    <script src="{% static 'assets/vendor/libs/popper/popper.js' %}"></script>
+    <script src="{% static 'assets/vendor/js/bootstrap.js' %}"></script>
+    <script src="{% static 'assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js' %}"></script>
+    <script src="{% static 'assets/vendor/js/menu.js' %}"></script>
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JS -->
+    <script src="{% static 'assets/js/main.js' %}?v={% now 'U' %}"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Theme Switcher Logic
+            const body = document.body;
+            const themeSwitcher = document.getElementById('themeSwitcher');
+            const themeIcon = document.getElementById('themeIcon');
+
+            function updateThemeUI() {
+                if (body.classList.contains('dark-mode')) {
+                    themeIcon.className = 'fa-solid fa-sun fs-4';
+                } else {
+                    themeIcon.className = 'fa-solid fa-moon fs-4';
+                }
+            }
+
+            // Set initial theme based on localStorage
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+            }
+            updateThemeUI();
+
+            if (themeSwitcher) {
+                themeSwitcher.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (body.classList.contains('dark-mode')) {
+                        body.classList.remove('dark-mode');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        body.classList.add('dark-mode');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                    updateThemeUI();
+                });
+            }
+
+            // Notifications Logic
+            {% if user.is_authenticated %}
+            const badge = document.getElementById('notificationBadge');
+            const list = document.getElementById('notificationList');
+            const markAllBtn = document.getElementById('markAllReadBtn');
+
+            function fetchNotifications() {
+                fetch("{% url 'dashboard:get_notifications' %}")
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.unread_count > 0) {
+                            badge.innerText = data.unread_count;
+                            badge.classList.remove('d-none');
+                        } else {
+                            badge.classList.add('d-none');
+                        }
+
+                        list.innerHTML = '';
+                        if (data.notifications.length === 0) {
+                            list.innerHTML = `<li class="list-group-item text-center text-muted py-3">No new notifications</li>`;
+                            return;
+                        }
+
+                        data.notifications.forEach(n => {
+                            list.innerHTML += `
+                                <li class="list-group-item list-group-item-action dropdown-notifications-item py-2 px-3 border-bottom">
+                                    <div class="d-flex align-items-start">
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 fw-bold fs-7 text-primary">${n.title}</h6>
+                                            <small class="text-body d-block fs-8 my-1">${n.message}</small>
+                                            <small class="text-muted fs-9">${n.created_at}</small>
+                                        </div>
+                                    </div>
+                                </li>
+                            `;
+                        });
+                    })
+                    .catch(err => console.error("Error loading notifications:", err));
+            }
+
+            if (markAllBtn) {
+                markAllBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    fetch("{% url 'dashboard:mark_all_notifications_read' %}", {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}'
+                        }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.status === 'success') {
+                                fetchNotifications();
+                            }
+                        })
+                        .catch(err => console.error("Error marking read:", err));
+                });
+            }
+
+            // Fetch immediately and poll every 10 seconds
+            fetchNotifications();
+            setInterval(fetchNotifications, 10000);
+            {% endif %}
+
+            // Initialize DataTables
+            if ($.fn.DataTable) {
+                // 1. Remove table-responsive wrapper from the table BEFORE initializing DataTable
+                // to prevent pagination, search filter, and other controls from scrolling horizontally.
+                $('.datatable-init').each(function () {
+                    var $table = $(this);
+                    var $parent = $table.parent('.table-responsive');
+                    if ($parent.length) {
+                        $parent.removeClass('table-responsive');
+                    }
+                });
+
+                // 2. Initialize DataTables individually with responsive parameters and dynamic S.No generation
+                $('.datatable-init').each(function () {
+                    var $table = $(this);
+                    var table = $table.DataTable({
+                        responsive: true,
+                        pageLength: 10,
+                        lengthMenu: [[5, 10, 25, 50, -1], [5, 10, 25, 50, "All"]],
+                        columnDefs: [
+                            {
+                                searchable: false,
+                                orderable: false,
+                                targets: 0 // Target the first column (S.No)
+                            }
+                        ],
+                        order: [[1, 'asc']], // Default sort on the second column
+                        language: {
+                            search: "_INPUT_",
+                            searchPlaceholder: "Search records...",
+                            lengthMenu: "Show _MENU_ entries",
+                            paginate: {
+                                previous: "<i class='fa-solid fa-chevron-left'></i>",
+                                next: "<i class='fa-solid fa-chevron-right'></i>"
+                            }
+                        },
+                        dom: "<'row mb-3 align-items-center'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-end'f>><'row'<'col-sm-12'tr>><'row mt-3 align-items-center'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 text-end'p>>"
+                    });
+
+                    // Dynamic Serial Number Generator
+                    table.on('order.dt search.dt', function () {
+                        table.column(0, {search: 'applied', order: 'applied'}).nodes().each(function (cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }).draw();
+                });
+
+                // 3. Wrap ONLY the table element in .table-responsive inside .dataTables_wrapper
+                // so the table itself scrolls cleanly while search filter and pagination remain anchored.
+                $('.datatable-init').each(function () {
+                    var $table = $(this);
+                    if (!$table.parent('.table-responsive').length) {
+                        $table.wrap('<div class="table-responsive" style="width: 100%; border: none; margin: 0; padding: 0;"></div>');
+                    }
+                });
+            }
+
+            // Initialize and show floating toasts
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            var toastList = toastElList.map(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl, { autohide: true, delay: 4000 });
+                toast.show();
+                return toast;
+            });
+        });
+    </script>
+
+    <!-- Page JS -->
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

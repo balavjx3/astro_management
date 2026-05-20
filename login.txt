@@ -1,0 +1,21 @@
+1. Super Admin
+
+Username: admin
+Password: admin
+
+2. Registrars (Vidyathipathis)
+
+Coimbatore Center:
+
+Username: cjb_registrar
+Password: password
+
+Chennai Center:
+
+Username: che_registrar
+Password: password
+
+Madurai Center:
+
+Username: mdu_registrar
+Password: password

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Slip - {{ reg.name }}</title>
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="/static/assets/vendor/css/core.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background: #fff;
+            padding: 40px;
+        }
+        .slip-card {
+            border: 2px dashed #696cff;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .slip-header {
+            text-align: center;
+            border-bottom: 2px solid #f5f5f9;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .slip-logo {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .slip-title {
+            color: #696cff;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 20px;
+        }
+        .slip-subtitle {
+            font-size: 14px;
+            color: #8e94a3;
+            margin-top: 5px;
+        }
+        .field-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+            border-bottom: 1px dotted #e9ecef;
+            padding-bottom: 5px;
+        }
+        .field-label {
+            font-weight: 600;
+            color: #566a7f;
+        }
+        .field-value {
+            color: #233446;
+        }
+        .slip-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #a1acb8;
+            border-top: 1px solid #f5f5f9;
+            padding-top: 15px;
+        }
+        .print-btn-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        @media print {
+            .print-btn-container {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+            .slip-card {
+                border-color: #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-btn-container">
+        <button onclick="window.print();" class="btn btn-primary"><i class="fa-solid fa-print me-1"></i> Print Slip</button>
+        <button onclick="window.close();" class="btn btn-outline-secondary">Close Window</button>
+    </div>
+
+    <div class="slip-card">
+        <div class="slip-header">
+            <div class="slip-logo">ॐ</div>
+            <h4 class="slip-title">Sri Muruga Jothida Vidyalaya Trust</h4>
+            <div class="slip-subtitle">Astrology Training & Practice Camps</div>
+        </div>
+
+        <div class="slip-body">
+            <div class="field-row">
+                <span class="field-label">Registration No:</span>
+                <span class="field-value"><strong>MJV/CAMP/{{ camp.center.code }}/{{ reg.id|stringformat:"04d" }}</strong></span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Attendee Name:</span>
+                <span class="field-value">{{ reg.name }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Phone Number:</span>
+                <span class="field-value">{{ reg.phone }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Email Address:</span>
+                <span class="field-value">{{ reg.email|default:"-" }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Course Level:</span>
+                <span class="field-value">{{ reg.get_grade_display }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Camp Event:</span>
+                <span class="field-value">{{ camp.name }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Camp Location:</span>
+                <span class="field-value">{{ camp.center.name }}</span>
+            </div>
+            <div class="field-row">
+                <span class="field-label">Camp Date:</span>
+                <span class="field-value">{{ camp.date }}</span>
+            </div>
+        </div>
+
+        <div class="slip-footer">
+            <p class="mb-1">Thank you for registering. Please present this slip at the camp reception.</p>
+            <p class="mb-0">&copy; Sri Muruga Jothida Vidyalaya Trust. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto trigger print dialog on load
+        window.onload = function() {
+            // Uncomment to auto-trigger print when opened
+            // window.print();
+        }
+    </script>
+</body>
+</html>
